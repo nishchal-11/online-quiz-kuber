@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Generator - Quiz</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <h1>🎓 Quiz Generator</h1>
+            <div class="nav-user">
+                <span id="topicName">Topic</span>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="quiz-container">
+            <!-- Quiz Header -->
+            <div class="quiz-header">
+                <div class="progress-info">
+                    <span class="question-counter" id="questionCounter">Question 1/10</span>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                </div>
+                <div class="timer-section">
+                    <div class="timer" id="timer">
+                        <span>Total: <span id="timeDisplay">00:00</span></span>
+                    </div>
+                    <div class="question-timer" id="questionTimer"></div>
+                </div>
+            </div>
+
+            <!-- Loading State -->
+            <div class="loading" id="loadingState">
+                <div class="spinner"></div>
+                <p>🤖 AI is generating your questions...</p>
+                <p class="loading-subtitle">Powered by Google Gemini</p>
+            </div>
+
+            <!-- Question Display -->
+            <div class="question-container hidden" id="questionContainer">
+                <div class="question-text" id="questionText">
+                    <!-- Question will be inserted here -->
+                </div>
+
+                <div class="options-container" id="optionsContainer">
+                    <!-- Options will be inserted here -->
+                </div>
+
+                <div class="quiz-navigation">
+                    <button class="btn btn-secondary" id="prevBtn" disabled>Previous</button>
+                    <button class="btn btn-primary" id="nextBtn">Next</button>
+                    <button class="btn btn-submit hidden" id="submitBtn">Submit Quiz</button>
+                </div>
+            </div>
+
+            <!-- Answer Tracker -->
+            <div class="answer-tracker" id="answerTracker">
+                <!-- Answer status will be shown here -->
+            </div>
+        </div>
+    </div>
+
+    <script src="js/config.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/quiz.js"></script>
+</body>
+</html>

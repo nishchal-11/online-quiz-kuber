@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Generator - Select Topic</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <h1>🎓 Quiz Generator</h1>
+            <div class="nav-user">
+                <button class="btn btn-icon" id="themeToggle" title="Toggle Dark Mode">🌙</button>
+                <span id="userName">Welcome, User!</span>
+                <button class="btn btn-logout" id="logoutBtn">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- Difficulty Selection Modal -->
+        <div class="modal hidden" id="difficultyModal">
+            <div class="modal-content">
+                <h2>Select Difficulty</h2>
+                <p id="selectedTopicName">Topic Name</p>
+                <div class="difficulty-options">
+                    <button class="difficulty-btn easy" data-difficulty="easy">
+                        <span class="diff-icon">🟢</span>
+                        <span class="diff-label">Easy</span>
+                        <span class="diff-desc">Basic concepts</span>
+                    </button>
+                    <button class="difficulty-btn medium" data-difficulty="medium">
+                        <span class="diff-icon">🟡</span>
+                        <span class="diff-label">Medium</span>
+                        <span class="diff-desc">Intermediate level</span>
+                    </button>
+                    <button class="difficulty-btn hard" data-difficulty="hard">
+                        <span class="diff-icon">🔴</span>
+                        <span class="diff-label">Hard</span>
+                        <span class="diff-desc">Advanced topics</span>
+                    </button>
+                </div>
+                <div class="timer-option">
+                    <label class="checkbox-container">
+                        <input type="checkbox" id="enableTimer">
+                        <span class="checkmark"></span>
+                        Enable Timer (60 sec/question)
+                    </label>
+                </div>
+                <button class="btn btn-secondary" id="closeModal">Cancel</button>
+            </div>
+        </div>
+
+        <div class="topics-container">
+            <h2>Select a Topic to Start Quiz</h2>
+            <p class="subtitle">Choose from our curated list of tech topics and test your knowledge!</p>
+
+            <div class="topics-grid">
+                <!-- Machine Learning -->
+                <div class="topic-card" data-topic="Machine Learning">
+                    <div class="topic-icon">🤖</div>
+                    <h3>Machine Learning</h3>
+                    <p>Test your knowledge on ML algorithms, models, and techniques</p>
+                    <span class="ai-badge">✨ AI Generated</span>
+                    <button class="btn btn-start" data-topic="Machine Learning">Start Quiz</button>
+                </div>
+
+                <!-- DDCO -->
+                <div class="topic-card" data-topic="DDCO">
+                    <div class="topic-icon">💻</div>
+                    <h3>DDCO</h3>
+                    <p>Digital Design & Computer Organization fundamentals</p>
+                    <span class="ai-badge">✨ AI Generated</span>
+                    <button class="btn btn-start" data-topic="DDCO">Start Quiz</button>
+                </div>
+
+                <!-- Data Science -->
+                <div class="topic-card" data-topic="Data Science">
+                    <div class="topic-icon">📊</div>
+                    <h3>Data Science</h3>
+                    <p>Statistics, analysis, and data-driven decision making</p>
+                    <span class="ai-badge">✨ AI Generated</span>
+                    <button class="btn btn-start" data-topic="Data Science">Start Quiz</button>
+                </div>
+
+                <!-- Gen AI -->
+                <div class="topic-card" data-topic="Gen AI">
+                    <div class="topic-icon">✨</div>
+                    <h3>Gen AI</h3>
+                    <p>Generative AI models, LLMs, and creative applications</p>
+                    <span class="ai-badge">✨ AI Generated</span>
+                    <button class="btn btn-start" data-topic="Gen AI">Start Quiz</button>
+                </div>
+
+                <!-- Agentic AI -->
+                <div class="topic-card" data-topic="Agentic AI">
+                    <div class="topic-icon">🎯</div>
+                    <h3>Agentic AI</h3>
+                    <p>AI agents, autonomous systems, and decision-making</p>
+                    <span class="ai-badge">✨ AI Generated</span>
+                    <button class="btn btn-start" data-topic="Agentic AI">Start Quiz</button>
+                </div>
+
+                <!-- Deep Learning -->
+                <div class="topic-card" data-topic="Deep Learning">
+                    <div class="topic-icon">🧠</div>
+                    <h3>Deep Learning</h3>
+                    <p>Neural networks, CNNs, RNNs, and advanced architectures</p>
+                    <span class="ai-badge">✨ AI Generated</span>
+                    <button class="btn btn-start" data-topic="Deep Learning">Start Quiz</button>
+                </div>
+
+                <!-- Web Development -->
+                <div class="topic-card" data-topic="Web Development">
+                    <div class="topic-icon">🌐</div>
+                    <h3>Web Development</h3>
+                    <p>HTML, CSS, JavaScript, frameworks, and best practices</p>
+                    <span class="ai-badge">✨ AI Generated</span>
+                    <button class="btn btn-start" data-topic="Web Development">Start Quiz</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="user-stats">
+            <h3>Your Quiz History</h3>
+            <div id="quizHistory">
+                <p class="no-history">No quizzes taken yet. Start your first quiz!</p>
+            </div>
+        </div>
+
+        <!-- Leaderboard Section -->
+        <div class="leaderboard-section">
+            <h3>🏆 Leaderboard</h3>
+            <div id="leaderboard">
+                <p class="no-history">No scores yet. Be the first!</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

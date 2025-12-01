@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Generator - Results</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <h1>🎓 Quiz Generator</h1>
+            <div class="nav-user">
+                <button class="btn btn-secondary" onclick="window.location.href='home.html'">Back to Home</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="results-container">
+            <!-- Results Header -->
+            <div class="results-header">
+                <h1>Quiz Results</h1>
+                <div class="result-badges">
+                    <div class="topic-badge" id="resultTopic">Topic Name</div>
+                    <div class="difficulty-badge" id="resultDifficulty">Medium</div>
+                </div>
+            </div>
+
+            <!-- Score Display -->
+            <div class="score-display">
+                <div class="score-circle" id="scoreCircle">
+                    <div class="score-value">
+                        <span class="score-number" id="scoreNumber">0</span>
+                        <span class="score-total">/10</span>
+                    </div>
+                </div>
+                <h2 class="score-message" id="scoreMessage">Good Job!</h2>
+                <div class="score-percentage" id="scorePercentage">0%</div>
+            </div>
+
+            <!-- Score Breakdown -->
+            <div class="score-breakdown">
+                <div class="breakdown-item correct">
+                    <span class="breakdown-label">✓ Correct</span>
+                    <span class="breakdown-value" id="correctCount">0</span>
+                </div>
+                <div class="breakdown-item incorrect">
+                    <span class="breakdown-label">✗ Incorrect</span>
+                    <span class="breakdown-value" id="incorrectCount">0</span>
+                </div>
+                <div class="breakdown-item time">
+                    <span class="breakdown-label">⏱️ Time Taken</span>
+                    <span class="breakdown-value" id="timeTaken">0:00</span>
+                </div>
+            </div>
+
+            <!-- Answer Review -->
+            <div class="answer-review">
+                <h3>Review Your Answers</h3>
+                <div id="reviewContainer">
+                    <!-- Question reviews will be inserted here -->
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="results-actions">
+                <button class="btn btn-primary" id="retryBtn">Retry Quiz</button>
+                <button class="btn btn-secondary" id="homeBtn">Back to Home</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Initialize theme
+        function initializeTheme() {
+            const savedTheme = localStorage.getItem('theme') || 'light';
+            document.body.setAttribute('data-theme', savedTheme);
+        }
+
+        // Load results from localStorage
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeTheme();
+            
+            const results = JSON.parse(localStorage.getItem('quizResults'));
+            
+            if (!results) {
+                window.location.href = 'home.html';
+                return;
+            }
+
+            displayResults(results);
+        });
+
+        function displayResults(results) {
+            // Display topic
+            document.getElementById('resultTopic').textContent = results.topic;
+            
+            // Display difficulty
+            const diffBadge = document.getElementById('resultDifficulty');
+            if (results.difficulty) {
+                diffBadge.textContent = results.difficulty.charAt(0).toUpperCase() + results.difficulty.slice(1);
+                diffBadge.className = `difficulty-badge ${results.difficulty}`;
+            } else {
+                diffBadge.style.display = 'none';
+            }
+
+            // Display score
+            const score = results.score;
+            const total = results.total;
+            const percentage = Math.round((score / total) * 100);
+
+            document.getElementById('scoreNumber').textContent = score;
+            document.getElementById('scorePercentage').textContent = percentage + '%';
+            document.getElementById('correctCount').textContent = score;
+            document.getElementById('incorrectCount').textContent = total - score;
+            document.getElementById('timeTaken').textContent = results.timeTaken || '0:00';
+
+            // Score message
+            let message = '';
+            if (percentage >= 90) message = '🏆 Excellent!';
+            else if (percentage >= 70) message = '🎉 Great Job!';
+            else if (percentage >= 50) message = '👍 Good Effort!';
+            else message = '💪 Keep Practicing!';
+            document.getElementById('scoreMessage').textContent = message;
+
+            // Color code the score circle
+            const scoreCircle = document.getElementById('scoreCircle');
+            if (percentage >= 70) scoreCircle.style.borderColor = '#4caf50';
+            else if (percentage >= 50) scoreCircle.style.borderColor = '#ff9800';
+            else scoreCircle.style.borderColor = '#f44336';
+
+            // Display answer review
+            displayAnswerReview(results.questions, results.userAnswers);
+        }
+
+        function displayAnswerReview(questions, userAnswers) {
+            const reviewContainer = document.getElementById('reviewContainer');
+            reviewContainer.innerHTML = '';
+
+            questions.forEach((q, index) => {
+                const userAnswer = userAnswers[index];
+                const isCorrect = userAnswer === q.correct;
+
+                const reviewItem = document.createElement('div');
+                reviewItem.className = `review-item ${isCorrect ? 'correct' : 'incorrect'}`;
+                
+                reviewItem.innerHTML = `
+                    <div class="review-question">
+                        <span class="review-number">Q${index + 1}.</span>
+                        <span>${q.question}</span>
+                    </div>
+                    <div class="review-answer">
+                        <div class="review-row">
+                            <span class="review-label">Your Answer:</span>
+                            <span class="review-value ${isCorrect ? 'correct-answer' : 'wrong-answer'}">
+                                ${userAnswer || 'Not answered'}
+                            </span>
+                        </div>
+                        ${!isCorrect ? `
+                        <div class="review-row">
+                            <span class="review-label">Correct Answer:</span>
+                            <span class="review-value correct-answer">${q.correct}</span>
+                        </div>
+                        ` : ''}
+                    </div>
+                `;
+
+                reviewContainer.appendChild(reviewItem);
+            });
+        }
+
+        // Button handlers
+        document.getElementById('retryBtn').addEventListener('click', function() {
+            const results = JSON.parse(localStorage.getItem('quizResults'));
+            localStorage.setItem('selectedTopic', results.topic);
+            localStorage.setItem('quizDifficulty', results.difficulty || 'medium');
+            window.location.href = 'quiz.html';
+        });
+
+        document.getElementById('homeBtn').addEventListener('click', function() {
+            window.location.href = 'home.html';
+        });
+    </script>
+</body>
+</html>
